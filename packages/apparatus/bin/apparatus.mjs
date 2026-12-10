@@ -2,7 +2,7 @@
 // @ts-check
 import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
-import { copyItem, findRegistry, loadRegistry, resolveItem } from "../src/lib.js";
+import { copyItem, findRegistry, loadRegistry, packageMap, resolveItem } from "../src/lib.js";
 
 const HELP = `apparatus - copia código do Apparatus para o seu projeto (modelo shadcn)
 
@@ -40,7 +40,7 @@ function main() {
   const registry = loadRegistry(registryPath);
 
   if (command === "list") {
-    for (const i of registry.items) console.log(`${i.name.padEnd(12)} ${i.description}`);
+    for (const i of registry.items) console.log(`${i.name.padEnd(16)} ${i.description}`);
     return 0;
   }
 
@@ -49,7 +49,9 @@ function main() {
       console.error("informe ao menos um item: apparatus add br");
       return 1;
     }
-    const items = names.flatMap((n) => resolveItem(registry, n));
+    const seen = new Set();
+    const items = names.flatMap((n) => resolveItem(registry, n, seen));
+    const packages = packageMap(registry);
     let failed = false;
     for (const item of items) {
       const destDir = join(process.cwd(), values.dir ?? "src/lib", item.name);
@@ -60,6 +62,7 @@ function main() {
         keepExt: values["keep-ext"] ?? false,
         force: values.force ?? false,
         dryRun: values["dry-run"] ?? false,
+        packages,
       });
       if (conflicts.length > 0) {
         failed = true;
@@ -71,6 +74,11 @@ function main() {
       console.log(
         `${item.name}: ${verb} ${written.length} arquivos para ${relative(process.cwd(), destDir)}`,
       );
+      if (item.serverOnly) {
+        console.log(
+          `  aviso: "${item.name}" é SOMENTE servidor. Nunca importe no cliente; em Next.js use import "server-only".`,
+        );
+      }
     }
     return failed ? 1 : 0;
   }

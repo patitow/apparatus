@@ -17,6 +17,37 @@
       ],
       "dependencies": [],
       "npm": "@patitow/br"
+    },
+    {
+      "name": "payments",
+      "description": "SÓ SERVIDOR. Núcleo de pagamentos: porta do gateway, eventos, estados de cobrança, inbox de webhook persistir-primeiro e kit de conformidade",
+      "root": "packages/payments/src",
+      "files": [
+        "result.ts",
+        "events.ts",
+        "state.ts",
+        "ports.ts",
+        "gateway.ts",
+        "webhook-processor.ts",
+        "idempotency.ts",
+        "security.ts",
+        "env.ts",
+        "memory.ts",
+        "testing.ts",
+        "index.ts"
+      ],
+      "dependencies": [],
+      "npm": "@patitow/payments",
+      "serverOnly": true
+    },
+    {
+      "name": "payments-asaas",
+      "description": "SÓ SERVIDOR. Adaptador Asaas v3 para payments (cliente, webhook, assinatura sem duplicata, estorno, nota fiscal)",
+      "root": "packages/payments-asaas/src",
+      "files": ["client.ts", "mapping.ts", "gateway.ts", "webhook.ts", "env.ts", "index.ts"],
+      "dependencies": ["br", "payments"],
+      "npm": "@patitow/payments-asaas",
+      "serverOnly": true
     }
   ]
 }
