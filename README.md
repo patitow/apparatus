@@ -1,14 +1,16 @@
 # Apparatus
 
-Pacotes pequenos e sem dependências para qualquer projeto TypeScript (Node, navegador e React Native). Licença MIT.
+Pacotes pequenos e sem dependências para projetos TypeScript. `br` roda em Node, navegador e React Native; os pacotes de pagamento são só de servidor. Licença MIT.
 
 Pacotes hoje:
 
-| Pacote               | O que tem                                                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `@patitow/br`        | CPF/CNPJ (inclui CNPJ alfanumérico), telefone BR (E.164), dinheiro BRL em centavos, data civil de Recife, `redact()` para logs |
-| `@patitow/apparatus` | CLI mínima: `apparatus add br` copia o código-fonte para o seu projeto                                                         |
-| `@patitow/tsconfig`  | `tsconfig` base estrito                                                                                                        |
+| Pacote                    | O que tem                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `@patitow/br`             | CPF/CNPJ (inclui CNPJ alfanumérico), telefone BR (E.164), dinheiro BRL em centavos, data civil de Recife, `redact()` para logs       |
+| `@patitow/payments`       | **SOMENTE servidor.** Núcleo de pagamentos: porta do gateway, estados de cobrança, inbox de webhook persistir-primeiro, conformidade |
+| `@patitow/payments-asaas` | **SOMENTE servidor.** Adaptador Asaas v3 para `@patitow/payments`                                                                    |
+| `@patitow/apparatus`      | CLI mínima: `apparatus add br` copia o código-fonte para o seu projeto                                                               |
+| `@patitow/tsconfig`       | `tsconfig` base estrito                                                                                                              |
 
 ## Dois jeitos de usar
 
@@ -44,6 +46,8 @@ Os dois caminhos usam exatamente o mesmo código-fonte (`packages/br/src`).
 - **Pacotes de servidor** (cripto, banco, gateway de pagamento, chaves) nunca entram no bundle do cliente. Ofuscar JS no cliente não protege nada; o que protege é a lógica sensível rodar só no servidor.
 - Validar no cliente é só UX. O servidor valida de novo, sempre.
 - `@patitow/br` **não tem nada de servidor**: sem `node:*`, sem I/O, sem dependências. Roda em Node, navegador e React Native.
+- `@patitow/payments` e `@patitow/payments-asaas` são **somente servidor**: o `exports` só tem a condição `node`, e um teste
+  impede que pacotes de cliente os importem. Ver [`docs/pagamentos.md`](docs/pagamentos.md).
 
 ## Desenvolvimento
 
@@ -59,3 +63,4 @@ pnpm run build
 
 Versionamento com changesets (`pnpm changeset`). A CI está em `.github/workflows/ci.yml`.
 Decisões e justificativas: [`docs/decisoes.md`](docs/decisoes.md). Dinheiro: [`docs/dinheiro.md`](docs/dinheiro.md).
+Pagamentos: [`docs/pagamentos.md`](docs/pagamentos.md).

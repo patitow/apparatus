@@ -26,6 +26,20 @@ Origem: estudo interno de libs compartilhadas (10/12/2026). Decisões de projeto
 
 Os algoritmos (CPF, CNPJ, E.164) são públicos e o código foi escrito do zero, sem copiar arquivos de outros projetos.
 
+## Fase PAYMENTS (`payments`, `payments-asaas`)
+
+Detalhes em [pagamentos.md](pagamentos.md).
+
+- **Escrito do zero.** O comportamento de referência (porta, inbox de webhook, reconciliação, idempotência) foi lido como especificação; nenhum arquivo foi copiado. Sem nomes de clientes nem dados reais nos testes (e-mails `@exemplo.test`, chaves de exemplo).
+- **Núcleo sem dependência nenhuma** (nem `node:*`): token em tempo constante com `TextEncoder` e XOR, hash com Web Crypto (`crypto.subtle`), id com `crypto.randomUUID()` global. Roda também em runtimes sem `node:crypto`.
+- **Portas injetadas** em vez de banco: `WebhookEventStore`, `IdempotencyStore`, `JobLock`, `Clock`, `Logger`; `Result` para erro esperado. O store Postgres fica para o pacote `pg`; nesta fase há o contrato, o esboço SQL e a **suíte de conformidade** (`@patitow/payments/testing`), independente de runner (recebe a função `test`).
+- **Trava com token do dono** no inbox: concluir ou registrar falha só vale para quem tem o token; trava vencida pode ser assumida. Por isso os handlers precisam ser idempotentes, e `nextPaymentState` existe para isso.
+- **Idempotency-Key com reserva antes de executar** (`in_progress` + prazo), corrigindo o padrão "grava a resposta no fim", que deixa duas requisições simultâneas executarem.
+- **Dinheiro em centavos na porta.** O adaptador Asaas converte com `Money` de `@patitow/br` só na borda; valor do Asaas com mais de 2 casas vira `null`, não é arredondado.
+- **Somente servidor**: `exports` só com `types` + `node` (sem `default`), campo `"apparatus": { "runtime": "server" }` e teste que falha se pacote de cliente importar pacote de servidor. `br` ganhou `"runtime": "universal"`.
+- **Condição `@patitow/source`** nos `exports` (aponta para o `.ts`): os testes e o typecheck de um pacote que importa outro do monorepo rodam sem build prévio (`node --conditions=@patitow/source`, `customConditions` no `tsconfig.json`). Nenhum bundler usa essa condição por padrão.
+- **CLI**: `apparatus add payments-asaas` copia também `br` e `payments` e reescreve `@patitow/<pacote>` para caminho relativo (`../br/money`). Itens com `serverOnly` imprimem aviso.
+
 ## Fora desta entrega
 
-F2 em diante (`node-crypto`, `env`, `pg`, `payments`, CI/deploy), `tsdown`, `publint`/`attw`, cobertura mínima, matriz de TS 5/7, release por OIDC, shims nos apps, `server-only`/export conditions (não há pacote de servidor ainda).
+F2 em diante (`node-crypto`, `env`, `pg`, CI/deploy), store Postgres concreto dos pagamentos, `tsdown`, `publint`/`attw`, cobertura mínima, matriz de TS 5/7, release por OIDC, shims nos apps.

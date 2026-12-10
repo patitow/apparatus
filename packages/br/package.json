@@ -7,30 +7,37 @@
   "sideEffects": false,
   "exports": {
     ".": {
+      "@patitow/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./cpf": {
+      "@patitow/source": "./src/cpf.ts",
       "types": "./dist/cpf.d.ts",
       "default": "./dist/cpf.js"
     },
     "./cnpj": {
+      "@patitow/source": "./src/cnpj.ts",
       "types": "./dist/cnpj.d.ts",
       "default": "./dist/cnpj.js"
     },
     "./phone": {
+      "@patitow/source": "./src/phone.ts",
       "types": "./dist/phone.d.ts",
       "default": "./dist/phone.js"
     },
     "./money": {
+      "@patitow/source": "./src/money.ts",
       "types": "./dist/money.d.ts",
       "default": "./dist/money.js"
     },
     "./date": {
+      "@patitow/source": "./src/date.ts",
       "types": "./dist/date.d.ts",
       "default": "./dist/date.js"
     },
     "./redact": {
+      "@patitow/source": "./src/redact.ts",
       "types": "./dist/redact.d.ts",
       "default": "./dist/redact.js"
     },
@@ -67,5 +74,8 @@
     "url": "https://github.com/patitow/apparatus/issues"
   },
   "main": "./dist/index.js",
-  "types": "./dist/index.d.ts"
+  "types": "./dist/index.d.ts",
+  "apparatus": {
+    "runtime": "universal"
+  }
 }

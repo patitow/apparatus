@@ -1,0 +1,54 @@
+{
+  "name": "@patitow/payments",
+  "version": "0.0.0",
+  "description": "Núcleo de pagamentos SOMENTE servidor: porta do gateway, eventos normalizados, máquina de estados de cobrança, inbox de webhook persistir-primeiro e kit de conformidade das portas. Zero dependências.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "apparatus": {
+    "runtime": "server"
+  },
+  "exports": {
+    ".": {
+      "@patitow/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "node": "./dist/index.js"
+    },
+    "./testing": {
+      "@patitow/source": "./src/testing.ts",
+      "types": "./dist/testing.d.ts",
+      "node": "./dist/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@patitow/tsconfig": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/fix-dts.mjs dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --conditions=@patitow/source --test \"test/*.test.ts\"",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "author": "Patitow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patitow/apparatus.git",
+    "directory": "packages/payments"
+  },
+  "homepage": "https://github.com/patitow/apparatus/blob/main/docs/pagamentos.md",
+  "bugs": {
+    "url": "https://github.com/patitow/apparatus/issues"
+  }
+}

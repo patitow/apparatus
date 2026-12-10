@@ -25,5 +25,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
       - run: pnpm run lint
+      - name: Regra client/servidor (pacotes de pagamento fora do cliente)
+        run: node --conditions=@patitow/source --test packages/payments/test/server-only.test.ts
       - run: pnpm run test
       - run: pnpm run build
+      - name: CLI copia payments-asaas e o código copiado roda sozinho
+        run: |
+          tmp="$(mktemp -d)"
+          cd "$tmp"
+          node "$GITHUB_WORKSPACE/packages/apparatus/bin/apparatus.mjs" add payments-asaas --keep-ext
+          test -f src/lib/payments/index.ts
+          test -f src/lib/br/money.ts
+          ! grep -rq 'from "@patitow/' src/lib

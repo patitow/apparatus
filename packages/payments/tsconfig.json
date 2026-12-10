@@ -1,0 +1,9 @@
+{
+  "extends": "@patitow/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "customConditions": ["@patitow/source"]
+  },
+  "include": ["src", "test"]
+}

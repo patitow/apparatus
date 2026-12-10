@@ -1,0 +1,53 @@
+{
+  "name": "@patitow/payments-asaas",
+  "version": "0.0.0",
+  "description": "Adaptador Asaas v3 para @patitow/payments (SOMENTE servidor): cliente fetch, mapeamento de eventos e status, assinatura sem duplicata, estorno, nota fiscal e validação de ambiente.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "apparatus": {
+    "runtime": "server"
+  },
+  "exports": {
+    ".": {
+      "@patitow/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "node": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@patitow/br": "workspace:^",
+    "@patitow/payments": "workspace:^"
+  },
+  "devDependencies": {
+    "@patitow/tsconfig": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/fix-dts.mjs dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --conditions=@patitow/source --test \"test/*.test.ts\"",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "author": "Patitow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patitow/apparatus.git",
+    "directory": "packages/payments-asaas"
+  },
+  "homepage": "https://github.com/patitow/apparatus/blob/main/docs/pagamentos.md",
+  "bugs": {
+    "url": "https://github.com/patitow/apparatus/issues"
+  }
+}

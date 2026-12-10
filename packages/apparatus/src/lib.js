@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /**
- * @typedef {{ name: string, description: string, root: string, files: string[], dependencies: string[], npm?: string }} RegistryItem
+ * @typedef {{ name: string, description: string, root: string, files: string[], dependencies: string[], npm?: string, serverOnly?: boolean }} RegistryItem
  * @typedef {{ items: RegistryItem[] }} Registry
  */
 
@@ -61,11 +61,44 @@ export function stripTsExtensions(source) {
 }
 
 /**
+ * Troca imports de pacotes do registry (`@patitow/br/money`) por caminhos relativos para a cópia
+ * vizinha (`../br/money.ts`). Cada item é copiado para `<dir>/<nome>`, então a dependência fica
+ * em `../<nome-da-dependência>/`. Só mexe em pacotes listados em `packages`.
+ * @param {string} source
+ * @param {Record<string, string>} packages npm -> nome do item no registry
+ * @param {number} depth quantas pastas o arquivo está abaixo da pasta do item
+ */
+export function rewritePackageImports(source, packages, depth = 0) {
+  const up = "../".repeat(depth + 1);
+  return source.replace(
+    /(\bfrom\s+["'])(@[^/"']+\/[^/"']+)(\/[^"']+)?(["'])/g,
+    (match, pre, pkg, sub, quote) => {
+      const item = packages[pkg];
+      if (!item) return match;
+      const target = sub ? sub.slice(1) : "index";
+      return `${pre}${up}${item}/${target}.ts${quote}`;
+    },
+  );
+}
+
+/**
+ * Mapa npm -> nome do item, para os itens do registry que têm pacote npm.
+ * @param {Registry} registry
+ * @returns {Record<string, string>}
+ */
+export function packageMap(registry) {
+  /** @type {Record<string, string>} */
+  const map = {};
+  for (const i of registry.items) if (i.npm) map[i.npm] = i.name;
+  return map;
+}
+
+/**
  * Copia os arquivos de um item para `destDir`.
- * @param {{ registryPath: string, item: RegistryItem, destDir: string, keepExt: boolean, force: boolean, dryRun: boolean }} opts
+ * @param {{ registryPath: string, item: RegistryItem, destDir: string, keepExt: boolean, force: boolean, dryRun: boolean, packages?: Record<string, string> }} opts
  * @returns {{ written: string[], conflicts: string[] }}
  */
-export function copyItem({ registryPath, item, destDir, keepExt, force, dryRun }) {
+export function copyItem({ registryPath, item, destDir, keepExt, force, dryRun, packages = {} }) {
   const base = dirname(registryPath);
   const plan = item.files.map((file) => ({
     from: join(base, item.root, file),
@@ -75,8 +108,9 @@ export function copyItem({ registryPath, item, destDir, keepExt, force, dryRun }
   if (conflicts.length > 0 && !force) return { written: [], conflicts };
 
   const written = [];
-  for (const { from, to } of plan) {
-    let content = readFileSync(from, "utf8");
+  for (const [index, { from, to }] of plan.entries()) {
+    const depth = (item.files[index] ?? "").split("/").length - 1;
+    let content = rewritePackageImports(readFileSync(from, "utf8"), packages, depth);
     if (!keepExt) content = stripTsExtensions(content);
     const header = `// Copiado de ${item.npm ?? item.name} (apparatus). Agora o código é seu: edite à vontade.\n`;
     if (!dryRun) {
