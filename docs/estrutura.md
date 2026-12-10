@@ -4,22 +4,22 @@ O **Apparatus** é um monorepo: um único repositório (`patitow/apparatus`) com
 
 ## Os dois jeitos de usar
 
-| Modo | Como | Quando usar |
-| --- | --- | --- |
-| **Instalar do npm** | `pnpm add @patitow/br` | Código puro e estável, que você não quer editar por projeto (CPF, dinheiro, datas). |
+| Modo                | Como                                  | Quando usar                                                                                                                         |
+| ------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Instalar do npm** | `pnpm add @patitow/br`                | Código puro e estável, que você não quer editar por projeto (CPF, dinheiro, datas).                                                 |
 | **Copiar o código** | `npx @patitow/apparatus add payments` | Código que você quer adaptar por projeto (pagamentos, auth). O código passa a ser do seu repositório, sem dependência do Apparatus. |
 
 O segundo modo é o "estilo shadcn": a CLI copia os arquivos-fonte para `src/lib/<item>/`, troca os imports `@patitow/...` por caminhos relativos e acrescenta o cabeçalho "agora o código é seu". O catálogo do que dá para copiar é o `registry.json` da raiz.
 
 ## Os pacotes
 
-| Pacote | Roda onde | O que é |
-| --- | --- | --- |
-| `@patitow/br` | Node, navegador, React Native | CPF/CNPJ, telefone E.164, dinheiro em centavos (`Money`), data civil de Recife, `redact()` para logs. Zero dependências. |
-| `@patitow/payments` | **Só servidor** | Núcleo de pagamentos: porta do gateway, eventos normalizados, máquina de estados da cobrança, processador de webhook (persistir primeiro), idempotência, validação de ambiente de produção, suítes de conformidade. Zero dependências. |
-| `@patitow/payments-asaas` | **Só servidor** | Adaptador do Asaas v3 para a porta do `payments`. |
-| `@patitow/apparatus` | Terminal | A CLI `apparatus add/list`. |
-| `@patitow/tsconfig` | Build | `tsconfig` base estrito. |
+| Pacote                    | Roda onde                     | O que é                                                                                                                                                                                                                                |
+| ------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@patitow/br`             | Node, navegador, React Native | CPF/CNPJ, telefone E.164, dinheiro em centavos (`Money`), data civil de Recife, `redact()` para logs. Zero dependências.                                                                                                               |
+| `@patitow/payments`       | **Só servidor**               | Núcleo de pagamentos: porta do gateway, eventos normalizados, máquina de estados da cobrança, processador de webhook (persistir primeiro), idempotência, validação de ambiente de produção, suítes de conformidade. Zero dependências. |
+| `@patitow/payments-asaas` | **Só servidor**               | Adaptador do Asaas v3 para a porta do `payments`.                                                                                                                                                                                      |
+| `@patitow/apparatus`      | Terminal                      | A CLI `apparatus add/list`.                                                                                                                                                                                                            |
+| `@patitow/tsconfig`       | Build                         | `tsconfig` base estrito.                                                                                                                                                                                                               |
 
 ## Como as peças se encaixam (portas e adaptadores)
 

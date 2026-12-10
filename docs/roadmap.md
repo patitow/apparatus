@@ -19,19 +19,19 @@ Legenda: [x] feito, [ ] pendente. A ordem dentro de cada bloco é a ordem sugeri
 
 ## Próximos pacotes (cada um só se já aparece em 2+ projetos)
 
-| Item | Por quê | Observação |
-| --- | --- | --- |
-| **Erros tipados / `Result`** | O `br` lança ou devolve booleano e o `payments` usa `Result`. | Um tipo de erro único, com código estável e sem dado pessoal na mensagem. |
-| **`env`** (config com schema) | Os projetos validam produção na mão (chave de produção, URL, tamanho mínimo de segredo). | Produção não pode apontar para sandbox. Hoje `validateGatewayEnv` cobre só o gateway. |
-| **Lock, rate limit e jobs em Postgres** | Aparece em 2 a 4 projetos. | Mesma porta `JobLock`; um helper `withJobLock` com advisory lock de sessão é a base. |
-| **Store de idempotência em Postgres** | Mais de um projeto reimplementa. | Reserva atômica antes de executar, com lease. |
-| **`node-crypto`** | Cifra de campo versionada e HMAC de token repetidos. | Formato `v<id>:iv:tag:data`, chaveiro com rotação, script de rotação em lotes (já existe em um dos projetos). |
-| **Auth** (better-auth, OTP, passkey) | É a maior duplicação depois de pagamentos. | Fazer por último dos itens de servidor: é grande e atrelado a framework. |
-| **Outbox** | Gravar o efeito e o evento na mesma transação e entregar depois (e-mail, push, webhook de saída). | É o espelho do "persistir primeiro" do webhook de entrada. |
-| **Observabilidade sem dado pessoal** | Logger com `redact`, id de correlação e formato único. | Atenção ao custo: `redact()` roda várias regex; usar em erros, não em toda linha. |
-| **Feature flags simples** | Ligar nota fiscal ou um adaptador sem deploy. | Arquivo ou tabela, nada de serviço externo. |
-| **Contratos de API (schemas zod)** | Servidor e apps (React Native e web) importam o mesmo schema. | Pode ir para os dois lados: não tem segredo. |
-| **Harness de integração com Postgres** | Cada projeto reescreve (container, migração, limpeza). | Pacote `testing` reutilizável. |
+| Item                                    | Por quê                                                                                           | Observação                                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Erros tipados / `Result`**            | O `br` lança ou devolve booleano e o `payments` usa `Result`.                                     | Um tipo de erro único, com código estável e sem dado pessoal na mensagem.                                     |
+| **`env`** (config com schema)           | Os projetos validam produção na mão (chave de produção, URL, tamanho mínimo de segredo).          | Produção não pode apontar para sandbox. Hoje `validateGatewayEnv` cobre só o gateway.                         |
+| **Lock, rate limit e jobs em Postgres** | Aparece em 2 a 4 projetos.                                                                        | Mesma porta `JobLock`; um helper `withJobLock` com advisory lock de sessão é a base.                          |
+| **Store de idempotência em Postgres**   | Mais de um projeto reimplementa.                                                                  | Reserva atômica antes de executar, com lease.                                                                 |
+| **`node-crypto`**                       | Cifra de campo versionada e HMAC de token repetidos.                                              | Formato `v<id>:iv:tag:data`, chaveiro com rotação, script de rotação em lotes (já existe em um dos projetos). |
+| **Auth** (better-auth, OTP, passkey)    | É a maior duplicação depois de pagamentos.                                                        | Fazer por último dos itens de servidor: é grande e atrelado a framework.                                      |
+| **Outbox**                              | Gravar o efeito e o evento na mesma transação e entregar depois (e-mail, push, webhook de saída). | É o espelho do "persistir primeiro" do webhook de entrada.                                                    |
+| **Observabilidade sem dado pessoal**    | Logger com `redact`, id de correlação e formato único.                                            | Atenção ao custo: `redact()` roda várias regex; usar em erros, não em toda linha.                             |
+| **Feature flags simples**               | Ligar nota fiscal ou um adaptador sem deploy.                                                     | Arquivo ou tabela, nada de serviço externo.                                                                   |
+| **Contratos de API (schemas zod)**      | Servidor e apps (React Native e web) importam o mesmo schema.                                     | Pode ir para os dois lados: não tem segredo.                                                                  |
+| **Harness de integração com Postgres**  | Cada projeto reescreve (container, migração, limpeza).                                            | Pacote `testing` reutilizável.                                                                                |
 
 ## Fora do escopo
 
