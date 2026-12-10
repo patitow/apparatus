@@ -1,0 +1,11 @@
+{
+  "extends": "@patitow/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": true,
+    "erasableSyntaxOnly": false,
+    "types": ["node"]
+  },
+  "include": ["bin", "src", "test"]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@patitow/apparatus",
+  "version": "0.0.0",
+  "description": "CLI mínima: `npx @patitow/apparatus add br` copia o código-fonte do pacote para o seu projeto.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "apparatus": "./bin/apparatus.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "registry",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../scripts/bundle-registry.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.test.js\"",
+    "prepack": "node ../../scripts/bundle-registry.mjs"
+  },
+  "devDependencies": {
+    "@patitow/tsconfig": "workspace:*"
+  },
+  "author": "Patitow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patitow/apparatus.git",
+    "directory": "packages/apparatus"
+  },
+  "homepage": "https://github.com/patitow/apparatus#readme",
+  "bugs": {
+    "url": "https://github.com/patitow/apparatus/issues"
+  }
+}

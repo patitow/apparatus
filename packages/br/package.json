@@ -1,0 +1,71 @@
+{
+  "name": "@patitow/br",
+  "version": "0.0.0",
+  "description": "CPF/CNPJ, telefone BR, dinheiro BRL em centavos, data civil de Recife e redact() para logs. Zero dependências.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cpf": {
+      "types": "./dist/cpf.d.ts",
+      "default": "./dist/cpf.js"
+    },
+    "./cnpj": {
+      "types": "./dist/cnpj.d.ts",
+      "default": "./dist/cnpj.js"
+    },
+    "./phone": {
+      "types": "./dist/phone.d.ts",
+      "default": "./dist/phone.js"
+    },
+    "./money": {
+      "types": "./dist/money.d.ts",
+      "default": "./dist/money.js"
+    },
+    "./date": {
+      "types": "./dist/date.d.ts",
+      "default": "./dist/date.js"
+    },
+    "./redact": {
+      "types": "./dist/redact.d.ts",
+      "default": "./dist/redact.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@patitow/tsconfig": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ../../scripts/fix-dts.mjs dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "author": "Patitow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patitow/apparatus.git",
+    "directory": "packages/br"
+  },
+  "homepage": "https://github.com/patitow/apparatus#readme",
+  "bugs": {
+    "url": "https://github.com/patitow/apparatus/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts"
+}

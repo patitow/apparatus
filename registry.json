@@ -1,0 +1,22 @@
+{
+  "$comment": "Registry do Apparatus. Caminhos relativos a este arquivo. Cada item é copiável por `apparatus add <name>`.",
+  "items": [
+    {
+      "name": "br",
+      "description": "CPF/CNPJ, telefone BR, dinheiro BRL em centavos, data civil de Recife e redact() para logs",
+      "root": "packages/br/src",
+      "files": [
+        "digits.ts",
+        "cpf.ts",
+        "cnpj.ts",
+        "phone.ts",
+        "money.ts",
+        "date.ts",
+        "redact.ts",
+        "index.ts"
+      ],
+      "dependencies": [],
+      "npm": "@patitow/br"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@patitow/tsconfig",
+  "version": "0.0.0",
+  "description": "tsconfig base estrito para os pacotes do apparatus (ESM, Node 22+).",
+  "license": "MIT",
+  "files": [
+    "base.json",
+    "LICENSE"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Patitow",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patitow/apparatus.git",
+    "directory": "packages/tsconfig"
+  },
+  "homepage": "https://github.com/patitow/apparatus#readme",
+  "bugs": {
+    "url": "https://github.com/patitow/apparatus/issues"
+  }
+}
