@@ -33,6 +33,25 @@ importers:
         specifier: workspace:*
         version: link:../tsconfig
 
+  packages/payments:
+    devDependencies:
+      '@patitow/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+
+  packages/payments-asaas:
+    dependencies:
+      '@patitow/br':
+        specifier: workspace:^
+        version: link:../br
+      '@patitow/payments':
+        specifier: workspace:^
+        version: link:../payments
+    devDependencies:
+      '@patitow/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+
   packages/tsconfig: {}
 
 packages:
